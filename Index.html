@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SR Packaging - Custom Box Quotation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            background: #ffffff;
+            max-width: 460px;
+            width: 100%;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+        }
+        .header h2 {
+            margin: 0;
+            color: #d35400;
+            font-size: 22px;
+        }
+        .header p {
+            margin: 5px 0 0;
+            color: #666;
+            font-size: 13px;
+        }
+        .form-group {
+            margin-bottom: 14px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+            font-size: 14px;
+        }
+        .size-box {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        .size-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #555;
+        }
+        .remove-btn {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 2px 7px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+        .row {
+            display: flex;
+            gap: 8px;
+        }
+        .row .col {
+            flex: 1;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        input:focus, select:focus {
+            border-color: #25D366;
+            outline: none;
+        }
+        .btn-add {
+            background-color: #f0f4f8;
+            color: #0066cc;
+            border: 1px dashed #0066cc;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 4px;
+        }
+        .note {
+            font-size: 12px;
+            color: #e67e22;
+            margin-top: 4px;
+        }
+        .btn-whatsapp {
+            width: 100%;
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-whatsapp:hover {
+            background-color: #1ebe5d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>SR PACKAGING</h2>
+        <p>Custom Box Size & Quotation Form</p>
+    </div>
+
+    <form id="quoteForm" onsubmit="sendToWhatsApp(event)">
+        <div class="form-group">
+            <label>Product Type (क्या चाहिए?)</label>
+            <select id="product" required>
+                <option value="Corrugated Box">Corrugated Box (गत्ते का बॉक्स)</option>
+                <option value="Courier Bag">Courier Poly Bag</option>
+                <option value="Packaging Tape">Customized Tape</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Box Sizes in Inches & Quantity</label>
+            <div id="sizesContainer">
+                <div class="size-box">
+                    <div class="size-header">
+                        <span>Size #1</span>
+                    </div>
+                    <div class="row" style="margin-bottom: 8px;">
+                        <div class="col"><input type="number" step="0.1" class="len" placeholder="Length (L)" required></div>
+                        <div class="col"><input type="number" step="0.1" class="wid" placeholder="Width (W)" required></div>
+                        <div class="col"><input type="number" step="0.1" class="hei" placeholder="Height (H)" required></div>
+                    </div>
+                    <input type="number" class="qty" placeholder="Quantity (e.g. 1000 pcs)" min="100" required>
+                </div>
+            </div>
+            <button type="button" class="btn-add" onclick="addSize()">+ Add Another Size (और साइज़ जोड़ें)</button>
+            <div class="note">*Customized box minimum order: 1,000 pcs</div>
+        </div>
+
+        <div class="form-group">
+            <label>Box Quality (Ply)</label>
+            <select id="ply">
+                <option value="3-Ply">3-Ply (Normal / Light Weight)</option>
+                <option value="5-Ply">5-Ply (Heavy Duty / Strong)</option>
+                <option value="Not Sure">Not Sure (सलाह चाहिए)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Delivery Pincode (पिनकोड)</label>
+            <input type="number" id="pincode" placeholder="Enter 6-digit Pincode" required>
+        </div>
+
+        <div class="form-group">
+            <label>Your Name / Company Name (Optional)</label>
+            <input type="text" id="cname" placeholder="नाम या कंपनी का नाम">
+        </div>
+
+        <button type="submit" class="btn-whatsapp">
+            Send Details on WhatsApp ➤
+        </button>
+    </form>
+</div>
+
+<script>
+    let sizeCount = 1;
+
+    function addSize() {
+        sizeCount++;
+        const container = document.getElementById("sizesContainer");
+        const div = document.createElement("div");
+        div.className = "size-box";
+        div.innerHTML = `
+            <div class="size-header">
+                <span>Size #${sizeCount}</span>
+                <button type="button" class="remove-btn" onclick="this.parentElement.parentElement.remove()">Remove</button>
+            </div>
+            <div class="row" style="margin-bottom: 8px;">
+                <div class="col"><input type="number" step="0.1" class="len" placeholder="Length (L)" required></div>
+                <div class="col"><input type="number" step="0.1" class="wid" placeholder="Width (W)" required></div>
+                <div class="col"><input type="number" step="0.1" class="hei" placeholder="Height (H)" required></div>
+            </div>
+            <input type="number" class="qty" placeholder="Quantity (e.g. 1000 pcs)" min="100" required>
+        `;
+        container.appendChild(div);
+    }
+
+    function sendToWhatsApp(event) {
+        event.preventDefault();
+
+        var phoneNumber = "919004200283"; 
+        var product = document.getElementById("product").value;
+        var ply = document.getElementById("ply").value;
+        var pincode = document.getElementById("pincode").value;
+        var cname = document.getElementById("cname").value || "Customer";
+
+        var sizeBoxes = document.querySelectorAll(".size-box");
+        var sizesText = "";
+
+        sizeBoxes.forEach((box, index) => {
+            var l = box.querySelector(".len").value;
+            var w = box.querySelector(".wid").value;
+            var h = box.querySelector(".hei").value;
+            var q = box.querySelector(".qty").value;
+            sizesText += `*Size ${index + 1}:* ${l} x ${w} x ${h} inch (${q} pcs)%0A`;
+        });
+
+        var message = "*New Quotation Request - SR Packaging*%0A%0A" +
+                      "*Name:* " + encodeURIComponent(cname) + "%0A" +
+                      "*Product:* " + encodeURIComponent(product) + "%0A" +
+                      "*Quality:* " + encodeURIComponent(ply) + "%0A%0A" +
+                      sizesText + "%0A" +
+                      "*Delivery Pincode:* " + pincode + "%0A%0A" +
+                      "Please share the best rate.";
+
+        var whatsappURL = "https://wa.me/" + phoneNumber + "?text=" + message;
+        window.open(whatsappURL, "_blank");
+    }
+</script>
+
+</body>
+</html>
